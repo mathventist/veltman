@@ -1,0 +1,82 @@
+# ---------------------------------------------------------------------------
+# .gitignore for the Veltman LOCRP critical edition (LaTeX + BibTeX)
+#
+# Tracked source that must NEVER be ignored:
+#   - *.tex, bib.bib            (the edition itself)
+#   - */figures/*.png, figures/ (facsimile / dependency-matrix images)
+#   - 1988_veltman_lifeOfChristResearchProject.pdf  (scanned original source)
+# Only pdflatex/bibtex *output* is ignored below.
+# ---------------------------------------------------------------------------
+
+# --- Primary build output (named, so the source PDF & PNGs are kept) --------
+/veltman.pdf
+
+# --- Core LaTeX auxiliary files ---------------------------------------------
+*.aux
+*.log
+*.out
+*.toc
+*.lof          # list of figures
+*.lot          # list of tables
+*.fls          # -recorder output
+*.fdb_latexmk  # latexmk database
+*.synctex.gz   # SyncTeX (editor <-> PDF)
+*.synctex(busy)
+*.dvi
+*.xdv
+
+# --- BibTeX / biber ----------------------------------------------------------
+*.bbl          # generated bibliography; see note below
+*.blg
+*.bcf
+*.run.xml
+*-blx.bib
+*.brf          # \backref
+
+# NOTE on *.bbl: CLAUDE.md relies on a pre-built veltman.bbl so routine edits
+# can skip bibtex (3 pdflatex passes). It is ignored here as a generated file.
+# If you want bibtex-free builds on a fresh clone, commit it explicitly:
+#     git add -f veltman.bbl
+
+# --- Index / glossary / nomenclature (harmless if unused) -------------------
+*.idx
+*.ind
+*.ilg
+*.glo
+*.gls
+*.glg
+*.ist
+*.acn
+*.acr
+*.alg
+*.nlo
+*.nls
+
+# --- Hyperref / TOC bookmarks / misc beamer & float packages ----------------
+*.bmr
+*.snm
+*.nav
+*.vrb
+*.maf
+*.mtc*
+*.loa
+*.pre
+
+# --- pgfplots / tikz externalization & auto-generated figures ---------------
+*.auxlock
+*-figure*.pdf
+*-figure*.md5
+*-figure*.dpth
+
+# --- latexmk / build helpers -------------------------------------------------
+*.fdb_latexmk
+.latexmk
+build/
+out/
+
+# --- Editor / OS cruft -------------------------------------------------------
+*.swp
+*~
+.DS_Store
+.vscode/
+*.sublime-*
