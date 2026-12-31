@@ -1,0 +1,65 @@
+\section*{Figures}
+\markboth{``The Last Journey from Galilee'' --- Figures}{``The Last Journey from Galilee'' --- Figures}
+\addcontentsline{toc}{section}{Figures (ch.\,53)}
+Chapter~53 is largely Ellen White's own composition---142 of its 193 sentences are strictly independent and 25 more are direct Scripture---but it does rest on a genuine, if thin, literary spine: William Hanna's \emph{Life of Christ}. The three figures below picture, first, where the literary parallels fall and how strong they are; second, how the \DA{} order tracks Hanna's own pages; and third, the three clusters in which nearly all of the dependency is concentrated.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=0.30\textheight,
+xlabel={\emph{DA} chapter 53 sentence},ylabel={Dependency weight},
+xmin=0,xmax=194,ymin=-0.3,ymax=5.6,ytick={1,2,3,4,5},
+yticklabels={{\scriptsize I2},{\scriptsize B1},{\scriptsize P3},{\scriptsize P2},{\scriptsize P1}},
+grid=both,grid style={black!8},
+tick label style={font=\scriptsize},label style={font=\small}]
+% Hanna P2 (w4)
+\addplot[only marks,mark=square*,mark size=2.3pt,draw=black!45,fill=heatbase!78] coordinates {(2,4)(5,4)(10,4)(48,4)(52,4)(66,4)(73,4)(176,4)(183,4)};
+% Hanna P1 (w5)
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!55,fill=heatbase!92] coordinates {(43,5)(50,5)(67,5)(177,5)(182,5)};
+% Hanna P3 (w3)
+\addplot[only marks,mark=square*,mark size=2.2pt,draw=black!40,fill=heatbase!60] coordinates {(4,3)(8,3)};
+% Hanna B1 (w2)
+\addplot[only marks,mark=square*,mark size=2.1pt,draw=black!35,fill=heatbase!42] coordinates {(53,2)(54,2)(55,2)(65,2)};
+% Hanna I2 (w1)
+\addplot[only marks,mark=square*,mark size=2.0pt,draw=black!30,fill=heatbase!25] coordinates {(49,1)(51,1)(59,1)};
+% Lange (triangles)
+\addplot[only marks,mark=triangle*,mark size=3pt,draw=black!60,fill=black!30] coordinates {(91,5)(92,2)};
+% Geikie (diamond)
+\addplot[only marks,mark=diamond*,mark size=3pt,draw=black!60,fill=black!10] coordinates {(178,1)};
+\end{axis}
+\end{tikzpicture}
+\caption{Dependency profile of \DA{} chapter~53. Only the 26 dependent sentences are plotted; the 142 independent and 25 Bible sentences (weight~0) are omitted for clarity. Squares mark Hanna parallels (shaded by weight, darkest = Strict Paraphrase); the two triangles are Lange (DA91, DA92) and the diamond is Geikie (DA178). The parallels fall in three groups---the opening (DA2--10), the Samaritan/seventy section (DA43--73), and the closing survey of the Perean ministry (DA176--183).}
+\label{c53fig1}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=0.32\textheight,
+xlabel={\emph{DA} chapter 53 sentence},ylabel={Hanna, \emph{LC} --- page},
+xmin=0,xmax=194,ymin=402,ymax=428,
+tick label style={font=\scriptsize},label style={font=\small},
+grid=both,grid style={black!8}]
+\addplot[only marks,mark=square*,mark size=2.1pt,draw=black!45,fill=heatbase!70] coordinates {
+(2,407)(4,407)(5,413)(8,407)(10,408)(43,404)(48,405)(49,405)(50,404)(51,405)(52,405)(53,405)(54,405)(55,405)(59,405)(65,412)(66,414)(67,415)(73,408)(176,415)(177,421)(182,424)(183,426)};
+\end{axis}
+\end{tikzpicture}
+\caption{Alignment of the \DA{} text with Hanna's pages. For each of the 23 Hanna-dependent sentences, the point plots the \DA{} sentence number against the page of \emph{The Life of Christ} it draws on. The broadly rising band shows that Ellen White followed Hanna's order through the chapter; the one conspicuous step back---DA73, which returns to p.~408 for the commissioning of the seventy after DA65--67 had reached pp.~412--415---reflects her topical, rather than strictly sequential, use of the source.}
+\label{c53fig2}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.80\linewidth,height=0.26\textheight,
+xlabel={\emph{DA} chapter 53 sentence},ylabel={},
+xmin=0,xmax=194,ymin=0.4,ymax=3.6,ytick={1,2,3},
+yticklabels={{\scriptsize Opening},{\scriptsize Samaritans \& seventy},{\scriptsize Perean close}},
+grid=both,grid style={black!8},
+tick label style={font=\scriptsize},label style={font=\small}]
+\addplot[line width=5pt,heatbase!55] coordinates {(2,1) (10,1)};
+\addplot[line width=5pt,heatbase!70] coordinates {(43,2) (73,2)};
+\addplot[line width=5pt,heatbase!45] coordinates {(176,3) (183,3)};
+\end{axis}
+\end{tikzpicture}
+\caption{The three bands in which the literary dependency of chapter~53 is concentrated. All 26 parallels fall within these spans; the long stretches between them (DA11--42, DA74--175, and DA184--193) are almost wholly Ellen White's own composition or direct Scripture. Thus even the chapter's limited dependence on Hanna is confined to roughly a quarter of its length.}
+\label{c53fig3}
+\end{figure}
+% ================= END FIGURES =================

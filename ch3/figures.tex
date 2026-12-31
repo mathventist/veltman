@@ -1,0 +1,140 @@
+\section*{Chapter~3 --- Figures}
+\addcontentsline{toc}{section}{Chapter~3 --- Figures}
+
+The four figures below are \emph{sentence-alignment matrices}: a compact way of showing not only \emph{how much} Ellen White drew from a source but \emph{in what order}. In each matrix the horizontal axis runs along the borrowing text in sentence order and the vertical axis runs along the source in its own order; a shaded square marks each place where a sentence of the one depends on a sentence of the other, and the square darkens with the strength of that dependency (the same verbatim-to-independent scale used in the evaluation tables of Appendices~B and~C). Read this way, a run of squares climbing from lower-left to upper-right means the writer is following the source's sequence; a vertical stack means she is returning repeatedly to one place in the source; and a block that sits out of order marks a passage she has lifted and repositioned. The first three matrices set the \DA{} text against each of its three external sources in turn; the fourth asks whether Ellen White's own earlier articles already show the same ordering.
+
+\textbf{Figure~\ref{fig:ch3daharris}} compares the 130 sentences of \DA{} chapter~3 with Harris's \emph{The Great Teacher}, the chapter's principal source. The long up-and-to-the-right runs show that within any one stretch Ellen White follows Harris's order closely. But the squares fall into three separate diagonal bands---drawn from Harris pages 49--52, 101--103 and 229--231, with the isolated page~145---which reveals that she worked through his essays as blocks and then assembled those blocks in an order of her own. Most strikingly, the pages 229--231 essay feeds \DAbare 99--110 \emph{before} the earlier pages 101--103 essay feeds \DAbare 112--125. (\DAbare 84, keyed to Harris 111.3, is omitted because no book page was recorded for it.)
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=11.5cm,
+  xlabel={\emph{The Desire of Ages}---sentence number $\rightarrow$},
+  ylabel={Harris, \emph{The Great Teacher}---passage in reading order $\rightarrow$},
+  xmin=0, xmax=131, ymin=0.3, ymax=36.7,
+  xtick={10,20,30,40,50,60,70,80,90,100,110,120,130},
+  ytick={1,4,7,13,17,20,22,24,25,28,33}, yticklabels={p.\,49,p.\,50,p.\,51,p.\,52,p.\,101,p.\,102,p.\,103,p.\,145,p.\,229,p.\,230,p.\,231},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  ymajorgrids, xmajorgrids, grid style={black!8}, axis on top=false,
+  legend style={font=\scriptsize, at={(0.015,0.985)}, anchor=north west, draw=black!30, fill=white, fill opacity=0.9, text opacity=1}, legend cell align=left,
+]
+\addplot[draw=black!30, dashed, forget plot] coordinates {(0,16.5)(131,16.5)};
+\addplot[draw=black!30, dashed, forget plot] coordinates {(0,23.5)(131,23.5)};
+\addplot[draw=black!30, dashed, forget plot] coordinates {(0,24.5)(131,24.5)};
+\addplot[only marks, mark=square*, mark size=2.3pt, draw=black!35, fill=heatbase!25] coordinates {(28,6)(29,3)(31,3)(34,8)(40,9)(43,11)(47,12)(57,13)(69,24)(103,32)(111,27)(115,20)(122,22)(125,19)};
+\addplot[only marks, mark=square*, mark size=2.3pt, draw=black!35, fill=heatbase!42] coordinates {(33,8)(58,13)(59,14)(60,15)};
+\addplot[only marks, mark=square*, mark size=2.3pt, draw=black!35, fill=heatbase!60] coordinates {(27,2)(35,4)(36,5)(38,7)(46,12)(48,10)(50,16)(99,28)(101,30)(102,31)(106,34)(107,35)(108,35)(109,36)(112,21)(120,23)(124,17)};
+\addplot[only marks, mark=square*, mark size=2.3pt, draw=black!35, fill=heatbase!78] coordinates {(67,24)(70,25)(71,26)(100,29)(104,33)(105,33)(110,36)(123,18)};
+\addplot[only marks, mark=square*, mark size=2.3pt, draw=black!35, fill=heatbase!100] coordinates {(65,1)};
+\legend{I2 [1], B1 [2], P3 [3], P2 [4], V2 [6]}
+\end{axis}
+\end{tikzpicture}
+\caption{\DA{} chapter~3 against its principal source, Harris's \emph{The Great Teacher}.}
+\label{fig:ch3daharris}
+\end{figure}
+
+\textbf{Figure~\ref{fig:ch3dakennedy}} sets the same \DA{} text against Kennedy's \emph{Messianic Prophecy}. Kennedy is used only at the very opening of the chapter (\DAbare 7--61) and entirely from a single page (174): the points form one short ascending diagonal---again the source is taken nearly in its own order---before \DAbare 61 doubles back to Kennedy's first sentence. A few sentences (\DAbare 24--26 and 43) draw on Kennedy and a second source at once (compare Figures~\ref{fig:ch3daharris} and~\ref{fig:ch3dathayer}).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=5.2cm,
+  xlabel={\emph{The Desire of Ages}---sentence number $\rightarrow$},
+  ylabel={Kennedy, \emph{Messianic Prophecy}---p.\,174 sentence $\rightarrow$},
+  xmin=0, xmax=131, ymin=0.3, ymax=5.7,
+  xtick={10,20,30,40,50,60,70,80,90,100,110,120,130},
+  ytick={1,2,3,4,5}, yticklabels={174.2,174.6,174.7,174.8,174.9},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  ymajorgrids, xmajorgrids, grid style={black!8},
+  legend style={font=\scriptsize, at={(0.985,0.97)}, anchor=north east, draw=black!30, fill=white, fill opacity=0.9, text opacity=1}, legend cell align=left,
+]
+\addplot[only marks, mark=square*, mark size=2.3pt, draw=black!35, fill=heatbase!25] coordinates {(7,1)(8,2)(24,3)(25,3)(26,4)(43,4)(45,5)};
+\addplot[only marks, mark=square*, mark size=2.3pt, draw=black!35, fill=heatbase!42] coordinates {(61,1)};
+\addplot[only marks, mark=square*, mark size=2.3pt, draw=black!35, fill=heatbase!60] coordinates {(44,5)};
+\legend{I2 [1], B1 [2], P3 [3]}
+\end{axis}\end{tikzpicture}
+\caption{\DA{} chapter~3 against Kennedy's \emph{Messianic Prophecy, and the Life of Christ}.}
+\label{fig:ch3dakennedy}
+\end{figure}
+
+\textbf{Figure~\ref{fig:ch3dathayer}} sets the \DA{} text against Thayer's \emph{Sketches from the Life of Jesus}. Thayer contributes only scattered parallels, once more confined to the chapter's opening (\DAbare 2--26) and drawn from pages 2--22 with no consistent sequence. The contrast with the orderly Harris bands is itself the point: Thayer was mined for the occasional phrase rather than followed as a structural source.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=5.6cm,
+  xlabel={\emph{The Desire of Ages}---sentence number $\rightarrow$},
+  ylabel={Thayer, \emph{Sketches\dots}---passage (page.sentence) $\rightarrow$},
+  xmin=0, xmax=131, ymin=0.3, ymax=6.7,
+  xtick={10,20,30,40,50,60,70,80,90,100,110,120,130},
+  ytick={1,2,3,4,5,6}, yticklabels={2.8,14.5,16.3,21.6,21.8,22.1},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  ymajorgrids, xmajorgrids, grid style={black!8},
+  legend style={font=\scriptsize, at={(0.985,0.97)}, anchor=north east, draw=black!30, fill=white, fill opacity=0.9, text opacity=1}, legend cell align=left,
+]
+\addplot[draw=black!30, dashed, forget plot] coordinates {(0,1.5)(131,1.5)};
+\addplot[only marks, mark=square*, mark size=2.3pt, draw=black!35, fill=heatbase!25] coordinates {(11,6)(16,6)(17,6)(24,2)(25,2)(26,3)};
+\addplot[only marks, mark=square*, mark size=2.3pt, draw=black!35, fill=heatbase!60] coordinates {(2,1)(20,4)};
+\addplot[only marks, mark=square*, mark size=2.3pt, draw=black!35, fill=heatbase!78] coordinates {(21,5)};
+\legend{I2 [1], P3 [3], P2 [4]}
+\end{axis}\end{tikzpicture}
+\caption{\DA{} chapter~3 against Thayer's \emph{Sketches from the Life of Jesus}.}
+\label{fig:ch3dathayer}
+\end{figure}
+
+\textbf{Figure~\ref{fig:ch3predaharris}} turns the question back on Ellen White's own earlier writings. Each of the nine small panels is a miniature matrix for one pre-\DAbare copy---a \emph{Signs of the Times}, \emph{Review and Herald}, \emph{Bible Echo} or \emph{Fundamentals} article, a manuscript, or a letter---set against Harris. The best-attested articles (\textsf{FE}, \textsf{ST(94)}, \textsf{RH(95)}) already trace the same rising diagonals seen in Figure~\ref{fig:ch3daharris}. The ordering after Harris is therefore present \emph{at the article stage}, years before the chapter was assembled: it reflects Ellen White's own habit of composition, not merely the later editorial stitching-together of the book.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 3, horizontal sep=0.8cm, vertical sep=1.15cm},
+  width=3.5cm, height=3.6cm,
+  tick label style={font=\tiny}, title style={font=\footnotesize, yshift=-0.5ex},
+  label style={font=\small}, every tick/.style={black!40}, tick align=outside,
+  ymajorgrids, xmajorgrids, grid style={black!8},
+]
+\nextgroupplot[title={FE}, xmin=0.00, xmax=26.00, ymin=0.3, ymax=15.7, ytick=\empty]
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!10] coordinates {(9.00,3)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!25] coordinates {(1.00,7)(10.00,2)(18.00,10)(21.00,12)(22.00,12)(23.00,13)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!60] coordinates {(2.00,15)(12.00,5)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!78] coordinates {(3.00,1)(4.00,1)(5.00,2)(11.00,4)(13.00,6)(15.00,8)(17.00,9)(19.00,11)(20.00,11)(24.00,14)(25.00,14)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!100] coordinates {(8.00,3)};
+\nextgroupplot[title={ST(94)}, xmin=0.00, xmax=26.00, ymin=0.3, ymax=13.7, ytick=\empty]
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!25] coordinates {(6.00,2)(7.00,3)(10.00,5)(11.00,5)(12.00,6)(13.00,7)(14.00,7)(15.00,8)(16.13,8)(17.00,9)(18.00,10)(19.00,11)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!42] coordinates {(25.00,13)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!60] coordinates {(9.00,4)(21.00,12)(22.00,12)(23.00,12)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!78] coordinates {(1.00,1)(24.00,13)};
+\nextgroupplot[title={RH(95)}, xmin=0.00, xmax=42.00, ymin=0.3, ymax=15.7, ytick=\empty]
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!25] coordinates {(7.00,4)(11.00,8)(13.00,9)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!60] coordinates {(2.00,2)(33.00,11)(34.00,12)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!78] coordinates {(8.00,7)(9.00,5)(10.00,6)(31.00,10)(39.00,13)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!85] coordinates {(6.26,3)(12.00,9)(40.00,14)(41.00,15)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!100] coordinates {(1.00,1)};
+\nextgroupplot[title={ST(90)}, xmin=0.00, xmax=31.00, ymin=0.3, ymax=11.7, ytick=\empty, ylabel={Harris passage, reading order $\rightarrow$}]
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!25] coordinates {(2.00,1)(7.00,6)(3.00,4)(29.00,10)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!42] coordinates {(1.00,3)(10.00,7)(11.00,8)(30.00,11)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!60] coordinates {(5.00,2)(8.00,5)(24.00,9)(25.00,9)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!78] coordinates {(23.00,9)(26.00,9)};
+\nextgroupplot[title={MS(24)}, xmin=0.00, xmax=22.00, ymin=0.3, ymax=7.7, ytick=\empty]
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!25] coordinates {(14.00,6)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!60] coordinates {(3.00,3)(4.00,4)(20.00,7)(16.00,5)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!78] coordinates {(2.00,3)(21.00,7)(17.00,5)(5.00,1)(1.00,2)};
+\nextgroupplot[title={BE(97)}, xmin=9.00, xmax=22.00, ymin=0.3, ymax=4.7, ytick=\empty]
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!25] coordinates {(17.00,4)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!78] coordinates {(18.00,3)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!85] coordinates {(10.00,1)(19.00,3)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!100] coordinates {(21.00,2)};
+\nextgroupplot[title={ST(98)}, xmin=2.00, xmax=6.00, ymin=0.3, ymax=3.7, ytick=\empty]
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!60] coordinates {(4.00,2)(5.00,1)};
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!100] coordinates {(3.00,3)};
+\nextgroupplot[title={Lt(43)}, xmin=8.00, xmax=30.00, ymin=0.3, ymax=3.7, ytick=\empty, xlabel={copy sentence index $\rightarrow$}]
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!78] coordinates {(28.00,1)(29.00,2)(9.00,3)};
+\nextgroupplot[title={DA(MS)}, xmin=2.00, xmax=6.00, ymin=0.3, ymax=1.7, ytick=\empty]
+\addplot[only marks, mark=square*, mark size=1.5pt, draw=black!35, fill=heatbase!25] coordinates {(4.00,1)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{The nine pre-\DAbare{} copies against Harris's \emph{The Great Teacher}, one panel per copy.}
+\label{fig:ch3predaharris}
+\end{figure}
+
+%% ----- Ch.3 COMPLETE (prose + Appendices A/B/C + "Chapter 3 --- Figures" [alignment matrices]). Next: Ch.10 'The Voice in the Wilderness', report p.59 / PDF 307. -----

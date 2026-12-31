@@ -1,0 +1,54 @@
+\section*{Figures}
+\markboth{``He Was Transfigured'' --- Figures}{``He Was Transfigured'' --- Figures}
+\addcontentsline{toc}{section}{Figures (ch.\,46)}
+Sentence-alignment matrices for \DA{} chapter~46. Each marker sets a sentence (horizontal axis) against the source passage it parallels (vertical axis); darker fill marks stronger dependency (I2 lightest through V2 darkest). A rising diagonal indicates that the text follows the order of its source.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=0.42\textheight,
+xlabel={\emph{DA} chapter 46 sentence},ylabel={March \emph{WHJ} sentence},
+xmin=0,xmax=90,ymin=0,ymax=110,grid=both,grid style={black!8},
+tick label style={font=\scriptsize},label style={font=\small}]
+\addplot[only marks,mark=square*,mark size=2.2pt,draw=black!35,fill=heatbase!25] coordinates {(16,66) (19,68) (20,70) (31,76) (34,78) (36,79) (54,97) (61,102)};
+\addplot[only marks,mark=square*,mark size=2.2pt,draw=black!35,fill=heatbase!60] coordinates {(10,51)};
+\addplot[only marks,mark=square*,mark size=2.2pt,draw=black!35,fill=heatbase!78] coordinates {(1,34) (5,55) (12,67) (24,72) (25,72) (27,74) (29,75) (30,75) (33,78) (60,8)};
+\addplot[only marks,mark=square*,mark size=2.2pt,draw=black!35,fill=heatbase!90] coordinates {(3,47) (3,48) (4,42) (8,50) (13,71) (26,73) (32,77) (83,97) (85,86)};
+\addplot[only marks,mark=square*,mark size=2.2pt,draw=black!35,fill=heatbase!100] coordinates {(2,46) (7,49)};
+\end{axis}
+\end{tikzpicture}
+\caption{\DA{} chapter~46 against Daniel March's \emph{Walks and Homes of Jesus} (30 parallels). The first thirty-six sentences climb in a near-unbroken diagonal (March 34--79), confirming that Ellen White follows March's order through the ascent, the prayer, and the transfiguration. The five later points (DA54, 61, 83, 85, and especially DA60, which reaches back to March's sentence~8) mark the elaborative section where she returns selectively to the source.}
+\label{c46fig1}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=0.34\textheight,
+xlabel={\emph{DA} chapter 46 sentence},ylabel={Secondary source},
+xmin=0,xmax=90,ymin=0.5,ymax=4.5,grid=both,grid style={black!8},
+ytick={1,2,3,4},yticklabels={Hanna,Fleetwood,Cumming,Nicoll},
+tick label style={font=\scriptsize},label style={font=\small}]
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!60] coordinates {(75,2)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!78] coordinates {(35,1) (87,1) (55,2) (23,3) (66,4)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!90] coordinates {(86,1) (88,1)};
+\end{axis}
+\end{tikzpicture}
+\caption{\DA{} chapter~46 against its four secondary sources (eight parallels). Hanna supplies the close of the chapter (DA35 and the final DA86--88), Fleetwood two sentences (DA55, DA75), and Cumming and Nicoll one each (DA23, DA66). The secondary sources cluster at the two ends of the chapter, where March is least in evidence.}
+\label{c46fig2}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=0.42\textheight,
+xlabel={\emph{Spirit of Prophecy} II, ch.~XXVIII sentence},ylabel={March \emph{WHJ} sentence},
+xmin=0,xmax=78,ymin=0,ymax=180,grid=both,grid style={black!8},
+tick label style={font=\scriptsize},label style={font=\small}]
+\addplot[only marks,mark=square*,mark size=2.2pt,draw=black!35,fill=heatbase!25] coordinates {(16,28) (22,46) (24,46) (30,68) (45,79) (58,97) (71,169) (72,170)};
+\addplot[only marks,mark=square*,mark size=2.2pt,draw=black!35,fill=heatbase!78] coordinates {(18,32) (19,33) (39,75) (44,79) (60,81)};
+\addplot[only marks,mark=square*,mark size=2.2pt,draw=black!35,fill=heatbase!90] coordinates {(8,22) (9,23) (14,27) (20,37) (23,48) (41,78) (56,82) (66,86)};
+\addplot[only marks,mark=square*,mark size=2.2pt,draw=black!35,fill=heatbase!100] coordinates {(4,16) (40,77)};
+\end{axis}
+\end{tikzpicture}
+\caption{The pre-\DA{} text (\emph{Spirit of Prophecy}~II) against March's \emph{Walks and Homes of Jesus} (23 parallels). The earlier text follows March in the same order, and more densely than the \DA{} revision; the two highest points (2SP71--72, drawn from March 169--170) belong to the descent from the mount, material the \DA{} chapter defers to chapter~47.}
+\label{c46fig3}
+\end{figure}
+% ================= END FIGURES =================

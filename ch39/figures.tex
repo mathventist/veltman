@@ -1,0 +1,63 @@
+\section*{Figures}
+\markboth{``Give Ye Them to Eat'' --- Figures}{``Give Ye Them to Eat'' --- Figures}
+\addcontentsline{toc}{section}{Figures (ch.\,39)}
+Sentence-alignment matrices for \DA{} chapter~39. Each marker sets a \DA{} sentence (horizontal axis) against the source passage it parallels (vertical axis); darker fill marks stronger dependency (I2 lightest through V2 darkest). A rising diagonal indicates that \DA{} follows the order of its source.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=0.42\textheight,
+xlabel={\emph{DA} chapter 39 sentence},ylabel={Wayland \emph{SBC} source order},
+xmin=0,xmax=160,ymin=0,grid=both,grid style={black!8},
+tick label style={font=\scriptsize},label style={font=\small}]
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!25] coordinates {(117,7) (131,9)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!60] coordinates {(96,3)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!78] coordinates {(26,1) (102,4) (103,5) (105,5) (106,6) (133,11) (136,12) (150,9) (153,8)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!90] coordinates {(95,2) (151,10)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!100] coordinates {(98,4)};
+\end{axis}\end{tikzpicture}
+\caption{Figure 1. \DA{} chapter~39 against Francis Wayland, ``A Day in the Life of Jesus of Nazareth'' (the dominant source, 15 parallels).}\label{c39fig1}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=0.42\textheight,
+xlabel={\emph{DA} chapter 39 sentence},ylabel={Cumming \emph{SR-J} source order},
+xmin=0,xmax=160,ymin=0,grid=both,grid style={black!8},
+tick label style={font=\scriptsize},label style={font=\small}]
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!25] coordinates {(61,7)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!42] coordinates {(72,1)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!60] coordinates {(59,9)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!78] coordinates {(60,6) (62,8) (65,10) (75,2) (77,3) (78,3)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!90] coordinates {(45,4) (58,5)};
+\end{axis}\end{tikzpicture}
+\caption{Figure 2. \DA{} chapter~39 against John Cumming, \emph{Sabbath Evening Readings. St.\ John} (11 parallels).}\label{c39fig2}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=0.42\textheight,
+xlabel={\emph{DA} chapter 39 sentence},ylabel={source page},
+xmin=0,xmax=160,ymin=0,grid=both,grid style={black!8},
+tick label style={font=\scriptsize},label style={font=\small}]
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!25] coordinates {(11,99) (14,3) (50,303)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!42] coordinates {(12,99) (30,278) (33,279)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!60] coordinates {(29,278)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!78] coordinates {(4,99) (5,99) (34,279) (38,9)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!90] coordinates {(20,303) (31,278)};
+\end{axis}\end{tikzpicture}
+\caption{Figure 3. \DA{} chapter~39 against the four secondary sources, each occupying its own page band: Pentecost \emph{BS} (p.~3), March \emph{WHJ} (p.~99), Hanna \emph{LC} (pp.~278--279), and Farrar \emph{LC} (pp.~303--304).}\label{c39fig3}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=0.42\textheight,
+xlabel={\emph{DA} chapter 39 sentence paralleled},ylabel={pre-\emph{DA} dependency weight},
+xmin=0,xmax=160,ymin=0,ymax=7,grid=both,grid style={black!8},
+tick label style={font=\scriptsize},label style={font=\small}]
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!25] coordinates {(4,1) (7,1) (11,1) (14,1) (66,1) (87,1) (106,1)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!60] coordinates {(7,3) (10,3)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!78] coordinates {(14,4) (61,4) (62,4) (63,4) (63,4) (65,4) (65,4)};
+\addplot[only marks,mark=square*,mark size=2.4pt,draw=black!35,fill=heatbase!90] coordinates {(34,5) (59,5) (60,5) (106,5) (106,5)};
+\end{axis}\end{tikzpicture}
+\caption{Figure 4. Dependency weights of the 24 earlier-text (\emph{2SP}\,/\,\emph{ST}\,97) parallels against the \DA{} sentences they underlie, illustrating the generally greater dependency of Ellen White's earlier writings.}\label{c39fig4}
+\end{figure}
