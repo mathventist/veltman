@@ -19,6 +19,19 @@
 \usepackage{graphicx}  % holograph facsimiles in Appendix D
 \usepackage[hidelinks]{hyperref}  % clickable TOC/cross-refs; hidelinks = no colored boxes
 
+% --- Division titling, mirroring the 1988 report's table of contents ---------
+% Divisions keep book class's default arabic numbering (1 Intro A, 2 Intro B,
+% 3 Chapter 3, ... 17 Chapter 84, 18 Summary and Conclusions); each analysed
+% chapter carries its DA report number in the title ("Chapter 24 --- ...").
+% Drop book class's leading "Chapter" word so a head reads "7" (not "Chapter 7")
+% and avoids doubling with the title's "Chapter 24".  \appendix later resets
+% \thechapter (to A,B,C,D) and \@chapapp (to "Appendix"), so the lettered
+% appendices are unaffected.  Running head = the division title.
+\makeatletter
+\renewcommand{\@chapapp}{}
+\renewcommand{\chaptermark}[1]{\markright{\MakeUppercase{#1}}}
+\makeatother
+
 \theoremstyle{definition}
 \newtheorem{defn}{Definition}
 \newtheorem{ex}{Example}

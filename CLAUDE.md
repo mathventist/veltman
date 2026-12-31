@@ -125,6 +125,36 @@ kind of appendix from A/B/C. **Layout to follow when adding chapters:**
   run an `aspell` pass over new/changed chapter text before considering it done.
 - **DA report number vs edition number.** Chapter filenames and `Chapter~N` section titles
   use the DA *report* number, not the book edition's chapter number — don't conflate them.
+- **Division numbering & titles** (set up in the `veltman.tex` preamble, after `hyperref`,
+  inside `\makeatletter…\makeatother`):
+  - Divisions keep book class's **default arabic** chapter numbering: **1** Intro A, **2** Intro
+    B, **3** Chapter 3 … **17** Chapter 84, **18** Summary and Conclusions; `\appendix` then
+    numbers the appendices A,B,C,D. (A Roman-numeral scheme was tried and reverted — the wide
+    numerals collided in the TOC and read poorly, so `\thechapter` is left at its default.)
+  - `\renewcommand{\@chapapp}{}` drops book class's leading "Chapter" word so a chapter head
+    reads just the number "7" (not "Chapter 7") and doesn't double with the title's "Chapter 24".
+    `\appendix` resets `\@chapapp` to "Appendix", so the appendices still read "Appendix A".
+  - `\renewcommand{\chaptermark}[1]{\markright{\MakeUppercase{#1}}}` — the running head is the
+    uppercased division title; no per-section `\markboth` anywhere (removed), so every page of a
+    chapter shows that one running head. **Do not re-add section-level `\markboth`.**
+  - **Each analysed report chapter's wrapper** titles the chapter `\chapter[Chapter N ---
+    <Title>]{Chapter N --- ``<Title>''}` (report number N; `<Title>` keeps its quotes where it
+    has them). TOC then reads e.g. "7 Chapter 24 --- ``Is Not This the Carpenter's Son?''".
+    Intro A/B and Summary & Conclusions keep plain titles (→ "1 Introduction - Part A", etc.).
+- **Standardized section headings** (every analysed chapter follows these exact forms):
+  - Apparatus heading: `\section*{The \emph{Desire of Ages} --- Chapter~N}` (report number); it
+    has **no** `\addcontentsline` and **no** `\markboth` (it is the chapter body, not a TOC item).
+  - Each back-matter division is a top-level `\section*{Analysis}` / `{Summary}` / `{Figures}`
+    immediately followed by only `\addcontentsline{toc}{section}{Analysis}` (plain name, no
+    "Chapter~N ---" prefix, no `\markboth`). Summary is a `\section*`, never a `\subsection*`.
+  - The recurring analysis subsections are exactly `\subsection*{Source Analysis --- the
+    \emph{DA} Text}`, `\subsection*{Source Analysis --- the Pre-\emph{DA} Text}`, and the two
+    `Redaction Analysis` counterparts. (Use `\emph{DA}` here, not `\DA` — `\DA` expands to
+    "*The* Desire of Ages", which would read "the The Desire of Ages Text".) Chapter-specific
+    extra subsections (e.g. ch39/46/72) are left as-is.
+  - A chapter's optional "Pre-DA Writings" section uses `\section*{Pre-\DAbare{} Writings …}`
+    in the heading and `\addcontentsline{toc}{section}{Pre-\emph{DA} Writings (<descriptor>)}`
+    (no `\markboth`).
 - **PDF page-offset quirk** (for facsimile cropping): the printed page number in the built
   PDF = the physical `pdftoppm` page number − 1 (roman-numeral front matter), so render the
   physical page = printed + 1.
