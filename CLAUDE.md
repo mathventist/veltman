@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A LaTeX + BibTeX **critical digital edition** of Fred Veltman's 1988 *Life of Christ
+A LaTeX **critical digital edition** of Fred Veltman's 1988 *Life of Christ
 Research Project* (LOCRP) — the study that analysed how Ellen G. White composed *The
 Desire of Ages* (DA) from earlier sources. This repo is a typeset book, not software: the
 "code" is the scholarly apparatus (custom macros) that renders sentence-by-sentence source
@@ -16,11 +16,12 @@ that and from the per-chapter standalone PDFs on documents.adventistarchives.org
 
 ```bash
 pdflatex -interaction=nonstopmode -halt-on-error veltman.tex   # run ×3 for TOC/cross-refs
-bibtex veltman                                                 # only when citations changed
 ```
 
-A full from-scratch build is `pdflatex; bibtex; pdflatex; pdflatex`. For edits that don't
-touch `\cite`/`bib.bib`, three `pdflatex` passes suffice (the `.bbl` is already present).
+A full build is just three `pdflatex` passes (the third resolves the TOC/cross-refs).
+**There is no BibTeX step** — the abandoned `\cite`/`bib.bib` apparatus was removed on
+2027-01-01; every book reference is now a plain page-bottom `\footnote{<verbatim citation>}`
+transcribed from the source PDFs (so do NOT re-add `\cite`, `\bibliography*`, or `bib.bib`).
 `pdflatex` must run from the repo root — all `\input` and `\includegraphics` paths resolve
 relative to it, not to the file issuing them.
 
@@ -80,6 +81,11 @@ apparatus; the body is just `\input{…}` lines in reading order:
     only macros and it has a `figures/` subfolder — see below.
   - **Adding a chapter to any appendix:** create `appendix_X/chNN.tex` and add an
     `\input{appendix_X/chNN.tex}` line to that appendix's wrapper.
+- **`bibliography.tex`:** the final division, `\input` last (after `appendix_e`). The report's
+  verbatim *General Selected Bibliography* — an unnumbered `\chapter*{General Selected
+  Bibliography}` (+ `\addcontentsline` + `\markboth`) holding a local `\bibent{}` hanging-indent
+  macro, one `\bibent{…}` per source. It is **not** BibTeX; add/edit entries by hand, book and
+  periodical titles in `\emph{}`, and preserve the typescript's own typos (no `[sic]`).
 
 ### The source-comparison apparatus (preamble of `veltman.tex`)
 
