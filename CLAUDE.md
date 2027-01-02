@@ -49,7 +49,7 @@ apparatus; the body is just `\input{…}` lines in reading order:
 - **Front matter / report chapters:** `preface.tex`, `intro_a.tex`, `intro_b.tex`, then the
   analysed chapters `ch3`, `ch10`, `ch13`, … `ch84` (filenames/numbers use the **DA report
   chapter number**, not the book edition's). **Every report chapter is a folder** `chN/` with a
-  wrapper plus four role-based parts (same shape as the appendices):
+  wrapper plus three role-based parts (same shape as the appendices):
   - `chN/chN.tex` — the **wrapper**: `\chapter[…]{…}\label{ch:daN}`, the block of `\let`
     source-siglum aliases (e.g. `\let\haL\Al \let\haD\Ab` → Hanna = blue slot A) mapping this
     chapter's sources onto the generic colour slots, and the legend box — then `\input`s the
@@ -61,14 +61,15 @@ apparatus; the body is just `\input{…}` lines in reading order:
   - `chN/analysis.tex` — the `\section*{Analysis}` essay and its subsections.
   - `chN/summary.tex` — the Summary (a top-level `\section*` in some chapters, a `\subsection*`
     under Analysis in others; it's split into its own file either way).
-  - `chN/figures.tex` — the `\section*{… Figures}` (inline tikz/pgfplots dependency matrices;
-    no external image files).
+  - (A former `chN/figures.tex` part — a `\section*{… Figures}` of inline tikz/pgfplots
+    dependency matrices — once existed in every chapter but the **Figures sections were removed
+    from the edition**; those files are deleted and no wrapper `\input`s them any more.)
   - **Adding/splitting a chapter:** cut only at `\section*`/`\subsection*` seams so no
     `preDA`/`preDAx` cluster spans two files; `cNdaM`/`cNms51sK` labels are global so appendix
     cross-refs survive. A chapter split shifts the PDF by a few bytes (benign `\input`-boundary
     spacing, swallowed in vertical mode), so verify faithfulness by **diffing the concatenated
     parts against the pre-split file** (`diff <(cat chN/apparatus.tex chN/analysis.tex
-    chN/summary.tex chN/figures.tex) <original lines from the apparatus start>`), not by byte
+    chN/summary.tex) <original lines from the apparatus start>`), not by byte
     count.
 - **`sumcon.tex`:** the Summary & Conclusions division (edition Ch. 18).
 - **Back matter after `\appendix`:** each appendix is a **folder** `appendix_X/` containing a
@@ -150,9 +151,10 @@ kind of appendix from A/B/C. **Layout to follow when adding chapters:**
 - **Standardized section headings** (every analysed chapter follows these exact forms):
   - Apparatus heading: `\section*{The \emph{Desire of Ages} --- Chapter~N}` (report number); it
     has **no** `\addcontentsline` and **no** `\markboth` (it is the chapter body, not a TOC item).
-  - Each back-matter division is a top-level `\section*{Analysis}` / `{Summary}` / `{Figures}`
+  - Each back-matter division is a top-level `\section*{Analysis}` / `{Summary}`
     immediately followed by only `\addcontentsline{toc}{section}{Analysis}` (plain name, no
     "Chapter~N ---" prefix, no `\markboth`). Summary is a `\section*`, never a `\subsection*`.
+    (There was formerly a third such division, `\section*{Figures}`, now removed — see above.)
   - The recurring analysis subsections are exactly `\subsection*{Source Analysis --- the
     \emph{DA} Text}`, `\subsection*{Source Analysis --- the Pre-\emph{DA} Text}`, and the two
     `Redaction Analysis` counterparts. (Use `\emph{DA}` here, not `\DA` — `\DA` expands to
