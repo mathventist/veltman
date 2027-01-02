@@ -82,8 +82,6 @@ grep -E 'Output written' veltman.log                                      # page
   facsimile images under `appendix_d/figures/`).
 - `sumcon.tex`, `works_reviewed.tex`, `bibliography.tex` — the concluding and
   source-list divisions.
-- `1988_veltman_lifeOfChristResearchProject.pdf` — the scanned original, for reference
-  (not used by the build).
 
 A more detailed architecture and editorial-conventions guide for contributors lives in
 `CLAUDE.md`.

@@ -1,99 +1,38 @@
 \documentclass[letterpaper,10pt,oneside]{book}
 
 \title{Life of Christ Research Project}
-\author{Dr. Fred Veltman}
+\author{Dr.\ Fred Veltman}
 
 \usepackage[english]{babel}
+\usepackage{array}     % >{...} column prefixes and \arraybackslash in table specs
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{amsthm}
 \usepackage{xspace}
 \usepackage{xcolor}
-\usepackage{colortbl}  % \cellcolor for shaded (heat-map) tables
 \usepackage{pdflscape} % landscape pages for wide summary/statistics tables
-\definecolor{heatbase}{HTML}{34557A}  % sequential tint base for count heat maps
-\usepackage{pgfplots}\pgfplotsset{compat=1.18}  % source/copy alignment matrices
-\usepgfplotslibrary{groupplots}  % small-multiples of pre-DA copy x Harris matrices
 \usepackage{soul}
-\soulregister{\ldots}{0}
 \usepackage{graphicx}  % holograph facsimiles in Appendix D
 \usepackage[hidelinks]{hyperref}  % clickable TOC/cross-refs; hidelinks = no colored boxes
+\usepackage{microtype}
+\usepackage{titletoc} % declarative TOC/LoT layout (right-aligned numbers, hanging indent); configured in macros.tex
 
-% --- Division titling, mirroring the 1988 report's table of contents ---------
-% Divisions keep book class's default arabic numbering (1 Intro A, 2 Intro B,
-% 3 Chapter 3, ... 17 Chapter 84, 18 Summary and Conclusions); each analysed
-% chapter carries its DA report number in the title ("Chapter 24 --- ...").
-% Drop book class's leading "Chapter" word so a head reads "7" (not "Chapter 7")
-% and avoids doubling with the title's "Chapter 24".  \appendix later resets
-% \thechapter (to A,B,C,D) and \@chapapp (to "Appendix"), so the lettered
-% appendices are unaffected.  Running head = the division title.
-\makeatletter
-\renewcommand{\@chapapp}{}
-\renewcommand{\chaptermark}[1]{\markright{\MakeUppercase{#1}}}
-\makeatother
-
-\theoremstyle{definition}
-\newtheorem{defn}{Definition}
-\newtheorem{ex}{Example}
-
-\newcommand{\DA}{\emph{The Desire of Ages}\xspace}
-\newcommand{\DAbare}{\emph{Desire of Ages}\xspace}
-\newcommand{\SOP}{\emph{Spirit of Prophecy}\xspace}
-
-% ===========================================================================
-% Source-comparison apparatus for the analysed DA chapters.
-% Two shades per source: light = reused/paraphrased span, medium+bold = verbatim.
-% Generic colour slots A/B/C (+ Z=Bible); each chapter's legend maps them to its
-% own sources (e.g. Ch. 3: A=Thayer, B=Kennedy, C=Harris).
-% ---------------------------------------------------------------------------
-\definecolor{srcAbg}{HTML}{E1EAF7}\definecolor{srcAmd}{HTML}{A9C4EC}\definecolor{srcAdk}{HTML}{1A5091} % A blue
-\definecolor{srcBbg}{HTML}{FBE8CC}\definecolor{srcBmd}{HTML}{F2C987}\definecolor{srcBdk}{HTML}{9A5410} % B amber
-\definecolor{srcCbg}{HTML}{DFEFD9}\definecolor{srcCmd}{HTML}{AFD8A4}\definecolor{srcCdk}{HTML}{2C6B2C} % C green
-\definecolor{srcDbg}{HTML}{F3E4F1}\definecolor{srcDmd}{HTML}{DEA9D2}\definecolor{srcDdk}{HTML}{8E2F77} % D magenta
-\definecolor{srcEbg}{HTML}{DCF0F0}\definecolor{srcEmd}{HTML}{93CFD2}\definecolor{srcEdk}{HTML}{0F6E73} % E teal
-\definecolor{srcFbg}{HTML}{E7E3F3}\definecolor{srcFmd}{HTML}{BDB0E4}\definecolor{srcFdk}{HTML}{4B3F9E} % F indigo
-\definecolor{srcGbg}{HTML}{F7E1E1}\definecolor{srcGmd}{HTML}{ECA9A9}\definecolor{srcGdk}{HTML}{912020} % G crimson
-\definecolor{srcZbg}{HTML}{E8E8EE}\definecolor{srcZmd}{HTML}{CBCBD6}\definecolor{srcZdk}{HTML}{44454F} % Z grey (Bible)
-\definecolor{srcObg}{HTML}{EDE7DD}\definecolor{srcOmd}{HTML}{C9B99E}\definecolor{srcOdk}{HTML}{6B5836} % O taupe (misc one-off sources; writer named per entry)
-\definecolor{daLabel}{HTML}{6A6A75}
-% dependency-strength meter: fixed-width light track with dark fill proportional to weight (0--7)
-\newlength{\dbu}\setlength{\dbu}{1.9pt}
-\newcommand{\depbar}[1]{\leavevmode
-  {\color{black!72}\rule[-.1ex]{\dimexpr\dbu*#1\relax}{1.1ex}}%
-  {\color{black!12}\rule[-.1ex]{\dimexpr\dbu*\numexpr7-#1\relax\relax}{1.1ex}}}
-% light (paraphrase) and medium+bold (verbatim) highlighters per slot
-\newcommand{\Al}[1]{{\sethlcolor{srcAbg}\hl{#1}}}\newcommand{\Ab}[1]{{\sethlcolor{srcAmd}\hl{\textbf{#1}}}}
-\newcommand{\Bl}[1]{{\sethlcolor{srcBbg}\hl{#1}}}\newcommand{\Bb}[1]{{\sethlcolor{srcBmd}\hl{\textbf{#1}}}}
-\newcommand{\Cl}[1]{{\sethlcolor{srcCbg}\hl{#1}}}\newcommand{\Cb}[1]{{\sethlcolor{srcCmd}\hl{\textbf{#1}}}}
-\newcommand{\Dl}[1]{{\sethlcolor{srcDbg}\hl{#1}}}\newcommand{\Db}[1]{{\sethlcolor{srcDmd}\hl{\textbf{#1}}}}
-\newcommand{\El}[1]{{\sethlcolor{srcEbg}\hl{#1}}}\newcommand{\Eb}[1]{{\sethlcolor{srcEmd}\hl{\textbf{#1}}}}
-\newcommand{\Fl}[1]{{\sethlcolor{srcFbg}\hl{#1}}}\newcommand{\Fb}[1]{{\sethlcolor{srcFmd}\hl{\textbf{#1}}}}
-\newcommand{\Gl}[1]{{\sethlcolor{srcGbg}\hl{#1}}}\newcommand{\Gb}[1]{{\sethlcolor{srcGmd}\hl{\textbf{#1}}}}
-\newcommand{\Zl}[1]{{\sethlcolor{srcZbg}\hl{#1}}}\newcommand{\Zb}[1]{{\sethlcolor{srcZmd}\hl{\textbf{#1}}}}
-\newcommand{\Ol}[1]{{\sethlcolor{srcObg}\hl{#1}}}\newcommand{\Ob}[1]{{\sethlcolor{srcOmd}\hl{\textbf{#1}}}}
-% a DA sentence: label (left) + dependency badge (right); the sentence text follows
-\newcommand{\da}[2]{\par\medskip\noindent\textcolor{daLabel}{\textbf{\sffamily #1}}%
-  \hfill\textcolor{daLabel}{\sffamily\footnotesize #2}\\[1pt]\noindent\ignorespaces}
-% indented source block beneath a DA sentence: coloured label, then its text
-\newcommand{\dasrc}[2]{\par\nobreak\vspace{1pt}{\advance\leftskip1.6em\footnotesize\textcolor{#1}{\sffamily\textbullet\ #2}\par}}
-\newcommand{\dasrctext}[1]{{\advance\leftskip1.6em\footnotesize #1\par}\vspace{1pt}}
-\newcommand{\danote}[1]{{\advance\leftskip1.6em\footnotesize\color{daLabel}\itshape #1\par}\vspace{2pt}}
-% pre-DA materials: Ellen White's EARLIER article/MS sentences, indented as subordinate
-% evidence. Wrap a cluster in this environment; use \da/\dasrc/\dasrctext inside.
-\newenvironment{preDA}{\par\medskip\begingroup\leftskip1.8em\relax
-  \noindent{\footnotesize\itshape\color{daLabel}Earlier Ellen White writings bearing on this passage:}\par}{\par\endgroup\medskip}
-% variant with a custom lead-in (e.g. Veltman's editorial framing of a looser cluster)
-\newenvironment{preDAx}[1]{\par\medskip\begingroup\leftskip1.8em\relax
-  \noindent{\footnotesize\itshape\color{daLabel}#1}\par\smallskip}{\par\endgroup\medskip}
+% All custom definitions, colours, and the source-comparison apparatus live in
+% macros.tex --- \input here, after every package (the definitions depend on
+% xcolor, soul, amsthm and hyperref already being loaded).
+\input{macros.tex}
 
 \begin{document}
+\frontmatter  % roman numerals for title / TOC / List of Tables / Preface
 
 % --- Title page, mirroring the 1988 report's first page -----------------------
-% Standard LaTeX `titlepage' environment (no packages): an unnumbered page with
-% top-weighted, centred blocks, rather than book class's vertically-centred
-% \maketitle.  \title/\author above are left for PDF metadata only.
-\begin{titlepage}
-  \centering
+% A manual empty-style page (NOT the `titlepage' environment, which resets the
+% page counter to 1 and would collide with the first \mainmatter page on the
+% hyperref `page.N' anchor --- anchors key on the counter value, not the roman
+% display).  \frontmatter already numbers this page roman i.  \title/\author
+% above are left for PDF metadata only.
+\thispagestyle{empty}
+{\centering
   \vspace*{0.12\textheight}
 
   {\large FULL REPORT OF THE\par}
@@ -125,11 +64,21 @@
 
   \vspace{3em}
   November, 1988\par
-\end{titlepage}
+\par}
+\clearpage
 \tableofcontents
+
+% List of Tables (captioned tables only; the uncaptioned appendix longtables are
+% excluded).  \cleardoublepage before \addcontentsline so the TOC entry records
+% the page the list actually starts on.
+\cleardoublepage
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
 
 
 \input{preface.tex}
+
+\mainmatter  % arabic numerals restart at 1 with Introduction - Part A
 \input{intro_a.tex}
 \input{intro_b.tex}
 \input{ch3/ch3.tex}

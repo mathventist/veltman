@@ -1,0 +1,128 @@
+% ============================================================================
+%  Custom definitions, colours, and the source-comparison apparatus
+%  for the Veltman LOCRP critical edition.
+%
+%  \input by veltman.tex AFTER all \usepackage lines: every definition here
+%  depends on packages already being loaded --- xcolor/colortbl (colours),
+%  soul (\hl highlighters), amsthm (theorem styles), and hyperref (the
+%  division-titling block must follow hyperref, which patches \chaptermark
+%  and \@chapapp).  Keep this file \input at the end of the preamble.
+% ============================================================================
+
+\soulregister{\ldots}{0}
+
+% --- Division titling, mirroring the 1988 report's table of contents ---------
+% Divisions keep book class's default arabic numbering (1 Intro A, 2 Intro B,
+% 3 Chapter 3, ... 17 Chapter 84, 18 Summary and Conclusions); each analysed
+% chapter carries its DA report number in the title ("Chapter 24 --- ...").
+% Drop book class's leading "Chapter" word so a head reads "7" (not "Chapter 7")
+% and avoids doubling with the title's "Chapter 24".  \appendix later resets
+% \thechapter (to A,B,C,D) and \@chapapp (to "Appendix"), so the lettered
+% appendices are unaffected.  Running head = the division title.
+\makeatletter
+\renewcommand{\@chapapp}{}
+\renewcommand{\chaptermark}[1]{\markright{\MakeUppercase{#1}}}
+% Roman numerals for the sequential chapter counter (the report's scheme: roman
+% for the book's own chapter sequence, arabic source numbers staying in the
+% titles, e.g. "X  Chapter 46 --- ...").  \appendix later resets \thechapter to
+% \@Alph, so the lettered appendices are unaffected.
+\renewcommand{\thechapter}{\Roman{chapter}}
+\makeatother
+
+% -----------------------------------------------------------------------------
+%  Table-of-contents / list-of-tables layout (titletoc).
+%  Numbers are dropped into a left gutter with \llap and right-aligned there;
+%  every entry hangs, so wrapped titles/captions align under the text column and
+%  end with a dotted leader (which also removes the long-caption / page-number
+%  collision).  All sub-levels share the CHAPTER TITLE COLUMN (\dachapgutter):
+%  Analysis/Summary and appendix A.1 / A.1.1 entries start flush under the
+%  chapter title, hierarchy showing through the bold chapter line and the
+%  right-aligned numbers rather than through deeper indentation.
+%  (titletoc is loaded in veltman.tex before this file is \input.)
+% -----------------------------------------------------------------------------
+\newcommand{\dachapgutter}{3.6em}% chapter title column, shared by all sub-levels
+\newcommand{\databgutter}{4em}%   table-number gutter (fits the widest, XVIII.8)
+\newcommand{\datocleader}{\titlerule*[0.6pc]{.}}
+\contentsmargin{2.55em}% reserve room at the right so long (3-digit) page numbers never jam the text
+% Chapter: bold, roman number right-aligned in the gutter, dotted leader.
+\titlecontents{chapter}
+  [\dachapgutter]
+  {\addvspace{1.0em}\bfseries}
+  {\llap{\makebox[\dachapgutter][r]{\thecontentslabel\kern0.8em}}}
+  {\hspace*{-\dachapgutter}}% unnumbered chapter (List of Tables, Preface): flush left
+  {\normalfont\datocleader\normalfont\contentspage}
+% Section: text on the chapter title column.  NO number is shown in the TOC --
+% the only numbered sections are the appendix per-chapter/author sections
+% (A.1, B.1, ... E.1), whose number is redundant with the self-describing title
+% ("Chapter 3", "William Hanna"); dropping \thecontentslabel suppresses it in the
+% TOC only (the section counter is untouched, so any cross-refs still resolve).
+% Unnumbered sections (Analysis/Summary) already have none.
+\titlecontents{section}
+  [\dachapgutter]
+  {}
+  {}% numbered (appendix) sections: omit the A.1/B.1/... number in the TOC
+  {}
+  {\datocleader\contentspage}
+% Subsection (appendix A.1.1 ...): same text column.
+\titlecontents{subsection}
+  [\dachapgutter]
+  {}
+  {\llap{\makebox[\dachapgutter][r]{\thecontentslabel\kern0.8em}}}
+  {}
+  {\datocleader\contentspage}
+% List of Tables: roman table number (up to XVIII.8) right-aligned in its gutter.
+\titlecontents{table}
+  [\databgutter]
+  {}
+  {\llap{\makebox[\databgutter][r]{\thecontentslabel\kern0.8em}}}
+  {}
+  {\datocleader\contentspage}
+
+\theoremstyle{definition}
+\newtheorem{defn}{Definition}
+\newtheorem{ex}{Example}
+
+\newcommand{\DA}{\emph{The Desire of Ages}\xspace}
+\newcommand{\DAbare}{\emph{Desire of Ages}\xspace}
+\newcommand{\SOP}{\emph{Spirit of Prophecy}\xspace}
+
+% ===========================================================================
+% Source-comparison apparatus for the analysed DA chapters.
+% Two shades per source: light = reused/paraphrased span, medium+bold = verbatim.
+% Generic colour slots A/B/C (+ Z=Bible); each chapter's legend maps them to its
+% own sources (e.g. Ch. 3: A=Thayer, B=Kennedy, C=Harris).
+% ---------------------------------------------------------------------------
+\definecolor{srcAbg}{HTML}{E1EAF7}\definecolor{srcAmd}{HTML}{A9C4EC}\definecolor{srcAdk}{HTML}{1A5091} % A blue
+\definecolor{srcBbg}{HTML}{FBE8CC}\definecolor{srcBmd}{HTML}{F2C987}\definecolor{srcBdk}{HTML}{9A5410} % B amber
+\definecolor{srcCbg}{HTML}{DFEFD9}\definecolor{srcCmd}{HTML}{AFD8A4}\definecolor{srcCdk}{HTML}{2C6B2C} % C green
+\definecolor{srcDbg}{HTML}{F3E4F1}\definecolor{srcDmd}{HTML}{DEA9D2}\definecolor{srcDdk}{HTML}{8E2F77} % D magenta
+\definecolor{srcEbg}{HTML}{DCF0F0}\definecolor{srcEmd}{HTML}{93CFD2}\definecolor{srcEdk}{HTML}{0F6E73} % E teal
+\definecolor{srcFbg}{HTML}{E7E3F3}\definecolor{srcFmd}{HTML}{BDB0E4}\definecolor{srcFdk}{HTML}{4B3F9E} % F indigo
+\definecolor{srcGbg}{HTML}{F7E1E1}\definecolor{srcGmd}{HTML}{ECA9A9}\definecolor{srcGdk}{HTML}{912020} % G crimson
+\definecolor{srcZbg}{HTML}{E8E8EE}\definecolor{srcZmd}{HTML}{CBCBD6} % Z grey (Bible; used only via \Zl/\Zb highlighters)
+\definecolor{srcObg}{HTML}{EDE7DD}\definecolor{srcOmd}{HTML}{C9B99E}\definecolor{srcOdk}{HTML}{6B5836} % O taupe (misc one-off sources; writer named per entry)
+\definecolor{daLabel}{HTML}{6A6A75}
+% light (paraphrase) and medium+bold (verbatim) highlighters per slot
+\newcommand{\Al}[1]{{\sethlcolor{srcAbg}\hl{#1}}}\newcommand{\Ab}[1]{{\sethlcolor{srcAmd}\hl{\textbf{#1}}}}
+\newcommand{\Bl}[1]{{\sethlcolor{srcBbg}\hl{#1}}}\newcommand{\Bb}[1]{{\sethlcolor{srcBmd}\hl{\textbf{#1}}}}
+\newcommand{\Cl}[1]{{\sethlcolor{srcCbg}\hl{#1}}}\newcommand{\Cb}[1]{{\sethlcolor{srcCmd}\hl{\textbf{#1}}}}
+\newcommand{\Dl}[1]{{\sethlcolor{srcDbg}\hl{#1}}}\newcommand{\Db}[1]{{\sethlcolor{srcDmd}\hl{\textbf{#1}}}}
+\newcommand{\El}[1]{{\sethlcolor{srcEbg}\hl{#1}}}\newcommand{\Eb}[1]{{\sethlcolor{srcEmd}\hl{\textbf{#1}}}}
+\newcommand{\Fl}[1]{{\sethlcolor{srcFbg}\hl{#1}}}\newcommand{\Fb}[1]{{\sethlcolor{srcFmd}\hl{\textbf{#1}}}}
+\newcommand{\Gl}[1]{{\sethlcolor{srcGbg}\hl{#1}}}\newcommand{\Gb}[1]{{\sethlcolor{srcGmd}\hl{\textbf{#1}}}}
+\newcommand{\Zl}[1]{{\sethlcolor{srcZbg}\hl{#1}}}\newcommand{\Zb}[1]{{\sethlcolor{srcZmd}\hl{\textbf{#1}}}}
+\newcommand{\Ol}[1]{{\sethlcolor{srcObg}\hl{#1}}}\newcommand{\Ob}[1]{{\sethlcolor{srcOmd}\hl{\textbf{#1}}}}
+% a DA sentence: label (left) + dependency badge (right); the sentence text follows
+\newcommand{\da}[2]{\par\medskip\noindent\textcolor{daLabel}{\textbf{\sffamily #1}}%
+  \hfill\textcolor{daLabel}{\sffamily\footnotesize #2}\\[1pt]\noindent\ignorespaces}
+% indented source block beneath a DA sentence: coloured label, then its text
+\newcommand{\dasrc}[2]{\par\nobreak\vspace{1pt}{\advance\leftskip1.6em\footnotesize\textcolor{#1}{\sffamily\textbullet\ #2}\par}}
+\newcommand{\dasrctext}[1]{{\advance\leftskip1.6em\footnotesize #1\par}\vspace{1pt}}
+\newcommand{\danote}[1]{{\advance\leftskip1.6em\footnotesize\color{daLabel}\itshape #1\par}\vspace{2pt}}
+% pre-DA materials: Ellen White's EARLIER article/MS sentences, indented as subordinate
+% evidence. Wrap a cluster in this environment; use \da/\dasrc/\dasrctext inside.
+\newenvironment{preDA}{\par\medskip\begingroup\leftskip1.8em\relax
+  \noindent{\footnotesize\itshape\color{daLabel}Earlier Ellen White writings bearing on this passage:}\par}{\par\endgroup\medskip}
+% variant with a custom lead-in (e.g. Veltman's editorial framing of a looser cluster)
+\newenvironment{preDAx}[1]{\par\medskip\begingroup\leftskip1.8em\relax
+  \noindent{\footnotesize\itshape\color{daLabel}#1}\par\smallskip}{\par\endgroup\medskip}
